@@ -108,7 +108,7 @@ const ok = (c, m) => { console.log((c ? '✔ ' : '✘ ') + m); if (!c) fails++; 
 
   // Electivas y planificador
   await page.goto(URL + '#/electivas');
-  ok((await page.locator('text=Combinaciones para llegar').count()) > 0, 'Electivas: combinaciones');
+  ok((await page.locator('text=Todas las electivas').count()) > 0, 'Electivas: listado');
   await page.screenshot({ path: SHOTS + '/electivas.png', fullPage: true });
   await page.goto(URL + '#/planificador');
   await page.getByRole('button', { name: 'Generar propuesta' }).click();

@@ -36,7 +36,7 @@ function SearchBox() {
       <input type="search" placeholder="Buscar materia…" aria-label="Buscador de materias" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && setQ('')} />
       {res.length > 0 && (
         <div className="results" role="listbox">
-          {res.map((s) => <button key={s.id} onClick={() => { openSubject(s.id); setQ(''); }}><span className="grow">{s.name}</span><StatusChip status={analysis.ctx.st[s.id]} /></button>)}
+          {res.map((s) => <button key={s.id} onClick={() => { openSubject(s.id); setQ(''); }}><span className="grow">{s.name}{s.kind === 'electiva' ? ' (Elec.)' : ''}</span><StatusChip status={analysis.ctx.st[s.id]} /></button>)}
         </div>
       )}
     </div>

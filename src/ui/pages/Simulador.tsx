@@ -61,7 +61,7 @@ export function SimuladorPage() {
       <div className="grid g2 mb">
         <div className="card">
           <h2>Armá el escenario</h2>
-          <div className="row"><select value={add} onChange={(e) => setAdd(e.target.value)} aria-label="Materia a simular" style={{ maxWidth: 280 }}><option value="">Agregar materia…</option>{options.map((s) => <option key={s.id} value={s.id}>{s.kind !== 'electiva' ? `${s.id} · ` : '(E) '}{s.name}</option>)}</select>
+          <div className="row"><select value={add} onChange={(e) => setAdd(e.target.value)} aria-label="Materia a simular" style={{ maxWidth: 280 }}><option value="">Agregar materia…</option>{options.map((s) => <option key={s.id} value={s.id}>{s.kind !== 'electiva' ? `${s.id} · ${s.name}` : `${s.name} (Elec.)`}</option>)}</select>
             <button className="btn sm primary" disabled={!add} onClick={() => { addItem(add, a.ctx.st[add] === 'regular' ? 'aprobada' : 'regular'); setAdd(''); }}>Agregar</button></div>
           <div className="row mt small"><strong>Atajos:</strong>
             <button className="btn sm" onClick={() => merge(plan.subjects.filter((s) => a.ctx.st[s.id] === 'cursando').map((s) => ({ id: s.id, outcome: 'regular' as const })))}>Regularizar lo que curso</button>

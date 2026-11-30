@@ -76,16 +76,14 @@ export function finalImpact(input: AnalyzeInput, base: Analysis, id: string): Fi
   const general = 10 * newCursableObl.length + 5 * newCursableElec.length + 6 * newFinals.length + 2 * closer.length + hours + pendingSet.size + (critical ? 5 : 0) + (vencProx ? 10 : 0);
   const hab = base.evals[id].habilitadoRendir;
 
-  const bullets: string[] = [];
-  const nm = (ids: string[]) => ids.map((i) => getSubject(plan, i).name).join(', ');
-  bullets.push(newCursableObl.length ? `Habilitás directamente ${newCursableObl.length} materia${newCursableObl.length > 1 ? 's' : ''} obligatoria${newCursableObl.length > 1 ? 's' : ''}: ${nm(newCursableObl)}.` : 'No habilita directamente nuevas materias obligatorias.');
-  if (newCursableElec.length) bullets.push(`Habilitás ${newCursableElec.length} electiva${newCursableElec.length > 1 ? 's' : ''}: ${nm(newCursableElec)}.`);
-  if (newFinals.length) bullets.push(`Habilitás ${newFinals.length} final${newFinals.length > 1 ? 'es' : ''} adicional${newFinals.length > 1 ? 'es' : ''}: ${nm(newFinals)}.`);
-  if (closer.length) bullets.push(`Acerca a otras ${closer.length} materia${closer.length > 1 ? 's' : ''} (siguen bloqueadas, pero con menos requisitos pendientes).`);
-  if (pendingSet.size) bullets.push(`Destraba una cadena de correlatividades que afecta a ${pendingSet.size} materia${pendingSet.size > 1 ? 's' : ''} pendiente${pendingSet.size > 1 ? 's' : ''} (profundidad ${depth}).`);
-  if (hours) bullets.push(`Habilita ${hours} hs semanales de cursado.`);
-  if (critical) bullets.push('Es una materia crítica: condiciona materias de último nivel.');
-  if (dias != null) bullets.push(dias < 0 ? 'Su regularidad figura vencida.' : `Su regularidad vence en ${dias} días${vencProx ? ' (próxima a vencer)' : ''}.`);
+  const hs = (ids: string[]) => ids.reduce((acc, i) => acc + (weeklyOf(getSubject(plan, i), settings) ?? 0), 0);
+  const parts: string[] = [];
+  if (newCursableObl.length) parts.push(`${newCursableObl.length} ${newCursableObl.length === 1 ? 'obligatoria' : 'obligatorias'} (${hs(newCursableObl)} hs/sem)`);
+  if (newCursableElec.length) parts.push(`${newCursableElec.length} ${newCursableElec.length === 1 ? 'electiva' : 'electivas'} (${hs(newCursableElec)} hs/sem)`);
+  if (newFinals.length) parts.push(`${newFinals.length} ${newFinals.length === 1 ? 'final' : 'finales'}`);
+  const summary = parts.length ? `habilitás ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1] : parts[0]}.` : 'no habilitás nuevas materias por ahora.';
+  const bullets: string[] = [summary];
+  if (vencProx && dias != null) bullets.push(dias < 0 ? 'Su regularidad figura vencida.' : `Su regularidad vence en ${dias} días.`);
 
   return {
     id, habilitado: hab,

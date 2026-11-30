@@ -6,7 +6,7 @@ import { useStore } from '../../store/AppStore';
 export const fmt = (n: number, d = 0) => n.toLocaleString('es-AR', { maximumFractionDigits: d });
 
 export function StatusChip({ status, expired }: { status: Status; expired?: boolean }) {
-  return <span className={`chip st-${status}`}>{STATUS_LABEL[status]}{expired ? ' (vencida)' : ''}</span>;
+  return <span className={`chip st-${status}`}>{STATUS_LABEL[status]}</span>;
 }
 
 export function StatusSelect({ id, compact }: { id: string; compact?: boolean }) {
@@ -22,7 +22,7 @@ export function StatusSelect({ id, compact }: { id: string; compact?: boolean })
       onChange={(e) => setStatus(id, e.target.value as Status)}
       title={st !== raw ? 'Regularidad vencida según la fecha cargada' : undefined}
     >
-      {STATUS_ORDER.map((s) => (<option key={s} value={s}>{compact && s === 'libre' ? 'Libre / vencida' : STATUS_LABEL[s]}</option>))}
+      {STATUS_ORDER.map((s) => (<option key={s} value={s}>{STATUS_LABEL[s]}</option>))}
     </select>
   );
 }

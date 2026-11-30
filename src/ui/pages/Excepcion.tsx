@@ -1,17 +1,14 @@
-import { useMemo, useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { useMemo } from 'react';
 import { getSubject } from '../../engine/core';
 import { weeklyOf, totalOf } from '../../engine/hours';
-import { newId } from '../../engine/planner';
 import { useStore } from '../../store/AppStore';
 import { Bar, Callout, PageHead, Stat, fmt } from '../components/common';
 import { useUI } from '../ui-context';
 
 export function ExcepcionPage() {
-  const { plan, analysis: a, data, setExceptionChecks, setSettings } = useStore();
+  const { plan, analysis: a, data } = useStore();
   const { openSubject, go } = useUI();
   const ex = a.exception, s = data.settings;
-  const [txt, setTxt] = useState('');
   const unit = ex.unit === 'semanal' ? 'hs semanales' : 'hs totales est.';
   const contrib = (id: string) => (ex.unit === 'semanal' ? weeklyOf(getSubject(plan, id), s) : totalOf(getSubject(plan, id), s));
 
@@ -34,7 +31,6 @@ export function ExcepcionPage() {
   const tone = state === 'alcanzado' ? 'alert' : state === 'proximo' ? 'warn' : 'info';
   const title = state === 'alcanzado' ? 'Alcanzaste el límite horario de referencia; verificar los demás requisitos.' : state === 'proximo' ? 'Estás próximo a alcanzar el límite de referencia de la excepción.' : 'Todavía no alcanzaste el umbral de alerta.';
   const scale = Math.max(ex.value, s.umbralAlerta * 1.5);
-  const addCheck = () => { if (txt.trim()) { setExceptionChecks([...data.exceptionChecks, { id: newId('x'), text: txt.trim(), done: false }]); setTxt(''); } };
 
   return (
     <>
@@ -46,8 +42,6 @@ export function ExcepcionPage() {
       <div className="kpis mt mb">
         <Stat value={fmt(ex.value, 1)} label={`Horas pendientes (${unit})`} />
         <Stat value={fmt(ex.toAlert, 1)} label={`Por reducir para llegar a ${s.umbralAlerta} hs`} tone="var(--cur)" />
-        <Stat value={fmt(ex.toLimit, 1)} label={`Por reducir para llegar a ${s.umbralExcepcion} hs`} tone="var(--lib)" />
-        <Stat value={state === 'lejos' ? 'Lejos' : state === 'proximo' ? 'Próximo' : 'Alcanzado'} label="Estado del umbral" />
       </div>
       <div className="card mb">
         <div className="row between small"><strong>Posición respecto de los umbrales</strong><span className="muted">escala 0 – {fmt(scale)}</span></div>
@@ -81,20 +75,6 @@ export function ExcepcionPage() {
         </div>
       </div>
 
-      <div className="card">
-        <h2>Requisitos de la normativa</h2>
-        <Callout tone="warn"><span className="small"><strong>Los documentos provistos (régimen de correlativas y electivas) no incluyen la normativa de la excepción.</strong> Por eso la plataforma no puede decidir si te corresponde: sólo controla el umbral horario. Cargá abajo los requisitos que figuren en la normativa oficial y marcá su cumplimiento; si alguno falta, no asumas el derecho a la excepción.</span></Callout>
-        <div className="mt col" style={{ gap: '.3rem' }}>
-          {data.exceptionChecks.length === 0 && <p className="muted small">Todavía no cargaste requisitos.</p>}
-          {data.exceptionChecks.map((c) => (
-            <div key={c.id} className="row between"><label className="row"><input type="checkbox" checked={c.done} onChange={() => setExceptionChecks(data.exceptionChecks.map((x) => (x.id === c.id ? { ...x, done: !x.done } : x)))} /> <span style={{ textDecoration: c.done ? 'line-through' : undefined }}>{c.text}</span></label>
-              <button className="btn sm icon-btn" aria-label="Eliminar requisito" onClick={() => setExceptionChecks(data.exceptionChecks.filter((x) => x.id !== c.id))}><Trash2 size={14} /></button></div>
-          ))}
-          <div className="row"><input type="text" placeholder="Agregar requisito de la normativa…" value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addCheck()} style={{ flex: 1, minWidth: 200 }} aria-label="Nuevo requisito" /><button className="btn" onClick={addCheck}>Agregar</button></div>
-        </div>
-        <p className="small mt"><strong>Estado:</strong> {data.exceptionChecks.length === 0 ? 'sin requisitos cargados — no verificable.' : `${data.exceptionChecks.filter((c) => c.done).length}/${data.exceptionChecks.length} requisitos cumplidos${data.exceptionChecks.every((c) => c.done) && ex.level === 'alcanzado' ? '. Cumplís los que cargaste y el límite horario; confirmá con Alumnos antes de solicitar.' : '.'}`}</p>
-        <div className="row small mt"><label className="row">Unidad: <select value={s.unidadExcepcion} onChange={(e) => setSettings({ unidadExcepcion: e.target.value as 'semanal' | 'total' })}><option value="semanal">Horas semanales</option><option value="total">Horas totales estimadas</option></select></label></div>
-      </div>
     </>
   );
 }

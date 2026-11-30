@@ -27,8 +27,8 @@ export function SubjectCard({ s }: { s: Subject }) {
   return (
     <div className={`scard s-${e.status}${locked ? ' locked' : ''}`} onClick={() => openSubject(s.id)} data-testid={`card-${s.id}`}>
       <div className="row between" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-        <div className="nm">{s.name}</div>
-        {s.kind !== 'electiva' ? <span className="code">{s.id}</span> : <span className="chip n">Electiva</span>}
+        <div className="nm">{s.name}{s.kind === 'electiva' ? ' (Elec.)' : ''}</div>
+        {s.kind !== 'electiva' ? <span className="code">{s.id}</span> : null}
       </div>
       <div className="meta">
         <span>Nivel {s.level}</span>
@@ -75,7 +75,7 @@ export function SubjectDetail({ id, onClose }: { id: string; onClose: () => void
   const rend = e.rendir.requirements;
 
   return (
-    <Modal title={<><span>{s.name}</span> {s.kind !== 'electiva' ? <span className="code">{s.id}</span> : <span className="chip n">Electiva</span>}</>} onClose={onClose}
+    <Modal title={<><span>{s.name}{s.kind === 'electiva' ? ' (Elec.)' : ''}</span> {s.kind !== 'electiva' ? <span className="code">{s.id}</span> : null}</>} onClose={onClose}
       footer={<button className="btn primary" onClick={onClose}>Listo</button>}>
       <div className="row">
         <span className="chip n">Nivel {s.level}</span><span className="chip n">{MODALITY_LABEL[s.modality]}</span>
@@ -159,7 +159,7 @@ export function FilterBar({ f, set, hideKind }: { f: Filters; set: (f: Filters) 
     <div className="filters">
       <div className="search" style={{ maxWidth: 260, flex: '1 1 200px' }}><Search size={16} className="ic" /><input type="search" placeholder="Buscar materia o Nº…" value={f.q} onChange={(e) => up({ q: e.target.value })} aria-label="Buscar materia" /></div>
       <select value={f.level} onChange={(e) => up({ level: e.target.value })} aria-label="Nivel"><option value="">Todos los niveles</option>{plan.levels.map((l) => <option key={l} value={l}>Nivel {l}</option>)}</select>
-      <select value={f.status} onChange={(e) => up({ status: e.target.value })} aria-label="Estado"><option value="">Todos los estados</option><option value="no_cursada">No cursada</option><option value="cursando">Cursando</option><option value="regular">Regular</option><option value="aprobada">Aprobada</option><option value="libre">Libre / vencida</option></select>
+      <select value={f.status} onChange={(e) => up({ status: e.target.value })} aria-label="Estado"><option value="">Todos los estados</option><option value="no_cursada">No cursada</option><option value="cursando">Cursando</option><option value="regular">Regular</option><option value="aprobada">Aprobada</option><option value="libre">Libre</option></select>
       <select value={f.modality} onChange={(e) => up({ modality: e.target.value })} aria-label="Modalidad"><option value="">Toda modalidad</option><option value="A">Anual</option><option value="1C">1er cuatrimestre</option><option value="2C">2do cuatrimestre</option></select>
       {!hideKind && <select value={f.kind} onChange={(e) => up({ kind: e.target.value })} aria-label="Tipo"><option value="">Obligatorias y electivas</option><option value="obligatoria">Obligatorias</option><option value="electiva">Electivas</option><option value="intermedio">Título intermedio (Seminario)</option></select>}
       <select value={f.avail} onChange={(e) => up({ avail: e.target.value })} aria-label="Disponibilidad"><option value="">Toda disponibilidad</option><option value="cursar">Habilitadas para cursar</option><option value="bloqueada">Bloqueadas para cursar</option><option value="final">Con final habilitado</option></select>

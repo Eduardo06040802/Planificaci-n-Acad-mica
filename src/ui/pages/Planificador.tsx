@@ -80,7 +80,7 @@ export function PlanificadorPage() {
                   <div className="xs muted">Cumplidas: {it.met.length ? it.met.map(nm).join(', ') : '—'} · Pendientes: {it.pending.length ? it.pending.map(nm).join(', ') : '—'}{it.finalesPrevios.length ? ` · Finales a aprobar antes: ${it.finalesPrevios.map(nm).join(', ')}` : ''}</div>
                 </div>
               ))}
-              <div className="row mt"><select value="" onChange={(e) => e.target.value && upd(pe.id, (p) => ({ ...p, items: [...p.items, { id: e.target.value, outcome: 'regular' }] }))} aria-label="Agregar materia al período" style={{ maxWidth: 260 }}><option value="">Agregar materia…</option>{avail.map((s) => <option key={s.id} value={s.id}>{s.kind !== 'electiva' ? `${s.id} · ` : '(E) '}{s.name}</option>)}</select></div>
+              <div className="row mt"><select value="" onChange={(e) => e.target.value && upd(pe.id, (p) => ({ ...p, items: [...p.items, { id: e.target.value, outcome: 'regular' }] }))} aria-label="Agregar materia al período" style={{ maxWidth: 260 }}><option value="">Agregar materia…</option>{avail.map((s) => <option key={s.id} value={s.id}>{s.kind !== 'electiva' ? `${s.id} · ${s.name}` : `${s.name} (Elec.)`}</option>)}</select></div>
               <p className="small mt"><strong>Al finalizar este período podrías habilitar:</strong> {r.willEnable.length ? r.willEnable.map(nm).join(', ') : 'ninguna materia nueva'}</p>
             </div>
           );

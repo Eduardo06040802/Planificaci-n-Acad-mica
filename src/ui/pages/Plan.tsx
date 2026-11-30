@@ -20,7 +20,9 @@ export function PlanPage() {
         {levels.map((l) => (
           <div key={l} className="level-col">
             <h3>Nivel {l} <span className="muted small">{list.filter((s) => s.level === l).length}</span></h3>
-            {list.filter((s) => s.level === l).map((s) => <SubjectCard key={s.id} s={s} />)}
+            {list.filter((s) => s.level === l && s.kind !== 'electiva').map((s) => <SubjectCard key={s.id} s={s} />)}
+            {list.some((s) => s.level === l && s.kind === 'electiva') && <div className="small strong muted" style={{ margin: '.4rem 0', textTransform: 'uppercase', letterSpacing: '.04em' }}>Electivas</div>}
+            {list.filter((s) => s.level === l && s.kind === 'electiva').map((s) => <SubjectCard key={s.id} s={s} />)}
           </div>
         ))}
       </div>

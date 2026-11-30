@@ -106,6 +106,6 @@ export const STATUS_LABEL: Record<Status, string> = {
   cursando: 'Cursando',
   regular: 'Regular',
   aprobada: 'Aprobada',
-  libre: 'Libre / regularidad vencida',
+  libre: 'Libre',
 };
 export const STATUS_ORDER: Status[] = ['no_cursada', 'cursando', 'regular', 'aprobada', 'libre'];

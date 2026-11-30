@@ -1,5 +1,4 @@
 import { BellRing } from 'lucide-react';
-import { bottlenecks } from '../../engine/bottlenecks';
 import { insights } from '../../engine/assistant';
 import { recommendFinals } from '../../engine/finals';
 import { getSubject } from '../../engine/core';
@@ -15,7 +14,6 @@ export function Dashboard() {
   const unit = ex.unit === 'semanal' ? 'hs semanales' : 'hs totales est.';
   const ins = useMemo(() => insights(plan, data, a), [plan, data, a]);
   const top = useMemo(() => recommendFinals({ plan, states: data.states, settings: data.settings, selection: data.electiveSelection }, a, 'general').habilitados.slice(0, 3), [plan, data, a]);
-  const bn = useMemo(() => bottlenecks(a).slice(0, 4), [a]);
   const pctOf = (n: number) => (p.total ? (n / p.total) * 100 : 0);
 
   return (
@@ -58,15 +56,11 @@ export function Dashboard() {
 
       <h2>Materias obligatorias</h2>
       <div className="kpis mb">
-        <Stat value={p.total} label="Obligatorias del plan" />
+        <Stat value={p.total} label="Materias obligatorias" />
         <Stat value={p.aprobadas} label="Aprobadas" tone="var(--apr)" />
-        <Stat value={p.regulares} label="Regulares" tone="var(--reg)" sub="cuentan como cursadas" />
+        <Stat value={p.regulares} label="Regulares" tone="var(--reg)" />
         <Stat value={p.cursando} label="Cursando" tone="var(--cur)" />
         <Stat value={p.pendientesCursar} label="Pendientes de cursar" tone="#9aa3b5" />
-        <Stat value={p.pendientesFinal} label="Pendientes de rendir final" sub="regulares sin aprobar" onClick={() => go('finales')} />
-        <Stat value={p.pendientesAprobar} label="Pendientes de aprobar" sub="total sin aprobar" />
-        <Stat value={p.habilitadasCursar} label="Habilitadas para cursar" sub={`+${p.electivasHabilitadas} electivas`} tone="var(--hab)" onClick={() => go('plan')} />
-        <Stat value={p.finalesHabilitados} label="Finales habilitados" tone="var(--hab)" onClick={() => go('finales')} />
       </div>
 
       <div className="grid g2 mb">
@@ -94,36 +88,23 @@ export function Dashboard() {
       <div className="grid g2 mb">
         <div className="card">
           <h2>Asistente académico</h2>
-          <div className="col">
-            {ins.slice(0, 8).map((i) => (
-              <Callout key={i.id} tone={i.tone}>
-                <div><strong>{i.title}</strong>{i.detail && <div className="small">{i.detail}</div>}</div>
-                <details><summary>¿Cómo se obtuvo?</summary><p className="small muted">{i.basis}</p></details>
-                {i.go && <button className="btn sm mt" onClick={() => go(i.go as never)}>Ir a la sección</button>}
-              </Callout>
+          <div className="col" style={{ gap: '.4rem' }}>
+            {ins.slice(0, 5).map((i) => (
+              <button key={i.id} className={`callout ${i.tone}`} title={i.basis} onClick={() => i.go && go(i.go as never)} style={{ textAlign: 'left', cursor: i.go ? 'pointer' : 'default', font: 'inherit', color: 'inherit' }}>
+                <span className="small strong">{i.title}</span>
+              </button>
             ))}
           </div>
         </div>
-        <div className="col">
-          <div className="card">
-            <h2>Finales que más convienen</h2>
-            {top.length === 0 ? <p className="muted small">No tenés finales habilitados todavía.</p> : top.map((f) => (
-              <div key={f.id} className="row between" style={{ padding: '.3rem 0' }}>
-                <a href="#" onClick={(e) => { e.preventDefault(); openSubject(f.id); }}>{getSubject(plan, f.id).name}</a>
-                <span className={`chip pri-${f.priority}`}>Prioridad {f.priority}</span>
-              </div>
-            ))}
-            <button className="btn sm" onClick={() => go('finales')}>Ver ranking completo</button>
-          </div>
-          <div className="card">
-            <h2>Principales cuellos de botella</h2>
-            {bn.length === 0 ? <p className="muted small">Sin bloqueos relevantes.</p> : bn.map((b) => (
-              <div key={b.id} className="row between small" style={{ padding: '.2rem 0' }}>
-                <a href="#" onClick={(e) => { e.preventDefault(); openSubject(b.id); }}>{getSubject(plan, b.id).name}</a><span className="chip n">{b.blocked} dependientes</span>
-              </div>
-            ))}
-            <button className="btn sm" onClick={() => go('correlatividades')}>Ver mapa</button>
-          </div>
+        <div className="card">
+          <h2>Finales que más convienen</h2>
+          {top.length === 0 ? <p className="muted small">No tenés finales habilitados todavía.</p> : top.map((f) => (
+            <div key={f.id} className="row between" style={{ padding: '.3rem 0' }}>
+              <a href="#" onClick={(e) => { e.preventDefault(); openSubject(f.id); }}>{getSubject(plan, f.id).name}</a>
+              <span className={`chip pri-${f.priority}`}>Prioridad {f.priority}</span>
+            </div>
+          ))}
+          <button className="btn sm" onClick={() => go('finales')}>Ver ranking completo</button>
         </div>
       </div>
     </>
