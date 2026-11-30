@@ -35,6 +35,8 @@ export interface FinalImpact {
   score: number;
   priority: 'alta' | 'media' | 'baja';
   bullets: string[];
+  /** Créditos de las electivas que se destraban y que realmente hacen falta para completar los 20. */
+  usefulElecCredits: number;
 }
 
 const DAY = 86400000;
@@ -66,20 +68,28 @@ export function finalImpact(input: AnalyzeInput, base: Analysis, id: string): Fi
     }
   }
   const desc = descendantsOf(plan, id);
-  const pendingSet = new Set([...desc].filter((d) => base.ctx.st[d] !== 'aprobada' && base.ctx.st[d] !== 'regular'));
+  const pendingSet = new Set([...desc].filter((d) => getSubject(plan, d).kind === 'obligatoria' && base.ctx.st[d] !== 'aprobada' && base.ctx.st[d] !== 'regular'));
   const depth = chainDepth(plan, id, pendingSet);
-  const hours = newCursable.reduce((a, x) => a + (weeklyOf(x, settings) ?? 0), 0);
+  // Las electivas destrabadas valen sólo si hacen falta: si ya hay electivas disponibles (habilitadas, regulares o en curso)
+  // que alcanzan para completar los créditos, destrabar más no aporta urgencia.
+  const pool = plan.subjects.filter((x) => x.kind === 'electiva' && base.ctx.st[x.id] !== 'aprobada' && (base.evals[x.id].habilitadaCursar || base.ctx.st[x.id] === 'regular' || base.ctx.st[x.id] === 'cursando')).reduce((a, x) => a + (x.credits ?? 0), 0);
+  const shortfall = Math.max(0, base.credits.pending - pool);
+  const newElecCredits = newCursableElec.reduce((a, i) => a + (getSubject(plan, i).credits ?? 0), 0);
+  const usefulElecCredits = Math.min(newElecCredits, shortfall);
+  const newFinalsObl = newFinals.filter((i) => getSubject(plan, i).kind === 'obligatoria');
+  const closerObl = closer.filter((c) => getSubject(plan, c.id).kind === 'obligatoria');
+  const hours = newCursableObl.reduce((a, i) => a + (weeklyOf(getSubject(plan, i), settings) ?? 0), 0);
   const critical = [...pendingSet].some((d) => getSubject(plan, d).level === plan.levels[plan.levels.length - 1] && getSubject(plan, d).kind === 'obligatoria');
   const dias = daysTo(input.states[id]?.vencimientoRegularidad, today);
   const vencProx = dias != null && dias <= settings.diasAlertaVencimiento;
 
-  const general = 10 * newCursableObl.length + 5 * newCursableElec.length + 6 * newFinals.length + 2 * closer.length + hours + pendingSet.size + (critical ? 5 : 0) + (vencProx ? 10 : 0);
+  const general = 10 * newCursableObl.length + (5 * usefulElecCredits) / 3 + 6 * newFinalsObl.length + 2 * closerObl.length + hours + pendingSet.size + (critical ? 5 : 0) + (vencProx ? 10 : 0);
   const hab = base.evals[id].habilitadoRendir;
 
   const hs = (ids: string[]) => ids.reduce((acc, i) => acc + (weeklyOf(getSubject(plan, i), settings) ?? 0), 0);
   const parts: string[] = [];
   if (newCursableObl.length) parts.push(`${newCursableObl.length} ${newCursableObl.length === 1 ? 'obligatoria' : 'obligatorias'} (${hs(newCursableObl)} hs/sem)`);
-  if (newCursableElec.length) parts.push(`${newCursableElec.length} ${newCursableElec.length === 1 ? 'electiva' : 'electivas'} (${hs(newCursableElec)} hs/sem)`);
+  if (newCursableElec.length) parts.push(`${newCursableElec.length} ${newCursableElec.length === 1 ? 'electiva' : 'electivas'} (${hs(newCursableElec)} hs/sem${usefulElecCredits === 0 ? ', sin urgencia: ya tenés electivas para completar los créditos' : ''})`);
   if (newFinals.length) parts.push(`${newFinals.length} ${newFinals.length === 1 ? 'final' : 'finales'}`);
   const summary = parts.length ? `habilitás ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1] : parts[0]}.` : closer.length ? `no habilitás materias de inmediato, pero acercás ${closer.length} que hoy siguen bloqueadas.` : 'no habilitás nuevas materias por ahora.';
   const bullets: string[] = [summary];
@@ -91,7 +101,7 @@ export function finalImpact(input: AnalyzeInput, base: Analysis, id: string): Fi
     newCursableObl, newCursableElec, newFinals, closer,
     chainPending: [...pendingSet], chainDepth: depth, hoursEnabledWeekly: hours, critical,
     diasVencimiento: dias, vencimientoProximo: vencProx,
-    score: general, priority: 'baja', bullets,
+    score: general, priority: 'baja', bullets, usefulElecCredits,
   };
 }
 

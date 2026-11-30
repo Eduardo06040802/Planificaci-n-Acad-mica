@@ -37,7 +37,7 @@ export function FinalesPage() {
 
   return (
     <>
-      <PageHead title="¿Qué final me conviene rendir?" sub="Se evalúan todas tus materias regulares y se simula qué pasaría al aprobar cada una. Se recalcula cada vez que cambiás tu situación." />
+      <PageHead title="¿Qué final me conviene rendir?" sub="Se evalúan todas tus materias regulares y se simula qué pasaría al aprobar cada una. Pesa más destrabar obligatorias; las electivas cuentan sólo si te hacen falta para completar los créditos. Se recalcula cada vez que cambiás tu situación." />
       <div className="row mb"><label className="row small"><strong>Ordenar según:</strong>
         <select value={obj} onChange={(e) => setObj(e.target.value as Objective)} aria-label="Objetivo del ranking">{(['general', 'obligatorias', 'electivas', 'horas'] as Objective[]).map((o) => <option key={o} value={o}>{OBJECTIVE_LABEL[o]}</option>)}</select></label></div>
       <h2>Finales habilitados para rendir ahora ({rep.habilitados.length})</h2>

@@ -269,3 +269,21 @@ describe('persistencia', () => {
     expect(parseBackup(JSON.stringify({ app: 'plan-academico-isi', planId: 'otro', version: 1, data: {} }), plan).ok).toBe(false);
   });
 });
+
+describe('ranking de finales: lo conveniente, no sólo la cantidad', () => {
+  it('destrabar electivas que no hacen falta vale menos que destrabar una obligatoria', () => {
+    const m: Record<string, Status> = {};
+    ['1','2','3','4','5','6','7','8','11','9','10','12','13','14','15','16','17','19','23'].forEach((id) => (m[id] = 'aprobada'));
+    m['20'] = 'regular'; m['22'] = 'regular'; m['28'] = 'regular';
+    const d = pd(m);
+    const i = { plan, states: d.states, settings: d.settings, selection: [], today: TODAY };
+    const a = analyze(i);
+    const r = recommendFinals(i, a, 'general');
+    const ids = r.habilitados.map((f) => f.id);
+    expect(ids[0]).toBe('22'); // Análisis Numérico destraba obligatorias
+    const f22 = r.habilitados.find((f) => f.id === '22')!;
+    expect(f22.newCursableObl.length).toBeGreaterThan(0);
+    // ya hay electivas disponibles para completar los 20 créditos: no suman urgencia
+    for (const f of r.habilitados) expect(f.usefulElecCredits).toBe(0);
+  });
+});
