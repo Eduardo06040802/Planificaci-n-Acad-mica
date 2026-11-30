@@ -11,7 +11,7 @@ export function PlanPage() {
     <>
       <PageHead title="Mi plan de estudios" sub="Tocá una tarjeta para ver el detalle de correlatividades; cambiá el estado desde el selector de cada tarjeta." />
       <div className="card flat mb"><div className="legend">
-        <Legend items={[{ color: 'var(--apr)', label: 'Aprobada' }, { color: 'var(--reg)', label: 'Regular' }, { color: 'var(--cur)', label: 'Cursando' }, { color: '#9aa3b5', label: 'No cursada' }, { color: 'var(--lib)', label: 'Libre / vencida' }]} />
+        <Legend items={[{ color: 'var(--apr)', label: 'Aprobada' }, { color: 'var(--reg)', label: 'Regular' }, { color: 'var(--cur)', label: 'Cursando' }, { color: '#9aa3b5', label: 'No cursada' }, { color: 'var(--lib)', label: 'Libre' }]} />
         <span className="small muted">La habilitación se indica aparte: 🔓 habilitada · 🔒 bloqueada (tarjeta rayada).</span>
       </div></div>
       <FilterBar f={f} set={setF} />

@@ -42,12 +42,12 @@ export function Dashboard() {
             <Donut size={150} slices={[
               { value: p.aprobadas, color: 'var(--apr)', label: 'Aprobadas' }, { value: p.regulares, color: 'var(--reg)', label: 'Regulares' },
               { value: p.cursando, color: 'var(--cur)', label: 'Cursando' }, { value: p.pendientesCursar - plan.subjects.filter((s) => s.kind === 'obligatoria' && a.ctx.st[s.id] === 'libre').length, color: '#9aa3b5', label: 'Pendientes' },
-              { value: plan.subjects.filter((s) => s.kind === 'obligatoria' && a.ctx.st[s.id] === 'libre').length, color: 'var(--lib)', label: 'Libres / vencidas' },
+              { value: plan.subjects.filter((s) => s.kind === 'obligatoria' && a.ctx.st[s.id] === 'libre').length, color: 'var(--lib)', label: 'Libres' },
             ]} center={<div><div className="strong" style={{ fontSize: '1.4rem' }}>{p.aprobadas}/{p.total}</div><div className="xs muted">aprobadas</div></div>} />
             <Legend items={[
               { color: 'var(--apr)', label: 'Aprobadas', value: p.aprobadas }, { color: 'var(--reg)', label: 'Regulares', value: p.regulares },
               { color: 'var(--cur)', label: 'Cursando', value: p.cursando }, { color: '#9aa3b5', label: 'Pendientes de cursar', value: p.pendientesCursar - plan.subjects.filter((s) => s.kind === 'obligatoria' && a.ctx.st[s.id] === 'libre').length },
-              { color: 'var(--lib)', label: 'Libres / vencidas', value: plan.subjects.filter((s) => s.kind === 'obligatoria' && a.ctx.st[s.id] === 'libre').length },
+              { color: 'var(--lib)', label: 'Libres', value: plan.subjects.filter((s) => s.kind === 'obligatoria' && a.ctx.st[s.id] === 'libre').length },
             ]} />
           </div>
           <div className="mt"><Bar parts={[{ pct: pctOf(p.aprobadas), cls: 'seg-apr', title: 'Aprobadas' }, { pct: pctOf(p.regulares), cls: 'seg-reg', title: 'Regulares' }, { pct: pctOf(p.cursando), cls: 'seg-cur', title: 'Cursando' }]} /></div>

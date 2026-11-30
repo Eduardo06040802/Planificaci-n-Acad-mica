@@ -81,7 +81,7 @@ export function finalImpact(input: AnalyzeInput, base: Analysis, id: string): Fi
   if (newCursableObl.length) parts.push(`${newCursableObl.length} ${newCursableObl.length === 1 ? 'obligatoria' : 'obligatorias'} (${hs(newCursableObl)} hs/sem)`);
   if (newCursableElec.length) parts.push(`${newCursableElec.length} ${newCursableElec.length === 1 ? 'electiva' : 'electivas'} (${hs(newCursableElec)} hs/sem)`);
   if (newFinals.length) parts.push(`${newFinals.length} ${newFinals.length === 1 ? 'final' : 'finales'}`);
-  const summary = parts.length ? `habilitás ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1] : parts[0]}.` : 'no habilitás nuevas materias por ahora.';
+  const summary = parts.length ? `habilitás ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1] : parts[0]}.` : closer.length ? `no habilitás materias de inmediato, pero acercás ${closer.length} que hoy siguen bloqueadas.` : 'no habilitás nuevas materias por ahora.';
   const bullets: string[] = [summary];
   if (vencProx && dias != null) bullets.push(dias < 0 ? 'Su regularidad figura vencida.' : `Su regularidad vence en ${dias} días.`);
 
