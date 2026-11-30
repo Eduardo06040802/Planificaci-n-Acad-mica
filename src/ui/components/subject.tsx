@@ -25,7 +25,7 @@ export function SubjectCard({ s }: { s: Subject }) {
   const w = weeklyOf(s, data.settings);
   const locked = (e.status === 'no_cursada' || e.status === 'libre') && !e.habilitadaCursar;
   return (
-    <div className={`scard s-${e.status}${locked ? ' locked' : ''}`} onClick={() => openSubject(s.id)} data-testid={`card-${s.id}`}>
+    <div className={`scard s-${e.status}${locked ? ' locked' : ''}${e.habilitadaCursar ? ' enabled' : ''}`} onClick={() => openSubject(s.id)} data-testid={`card-${s.id}`}>
       <div className="row between" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
         <div className="nm">{s.name}{s.kind === 'electiva' ? ' (Elec.)' : ''}</div>
         {s.kind !== 'electiva' ? <span className="code">{s.id}</span> : null}

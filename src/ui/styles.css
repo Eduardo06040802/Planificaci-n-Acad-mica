@@ -103,6 +103,7 @@ th.sortable { cursor: pointer; } tr:last-child td { border-bottom: 0; } tr.click
 .scard { background: var(--surface); border: 1px solid var(--border); border-left-width: 5px; border-radius: 12px; padding: .6rem .7rem; margin-bottom: .6rem; cursor: pointer; box-shadow: var(--shadow); }
 .scard:hover { border-color: var(--primary); }
 .scard.s-aprobada { border-left-color: var(--apr); background: var(--apr-bg); } .scard.s-regular { border-left-color: var(--reg); background: var(--reg-bg); } .scard.s-cursando { border-left-color: var(--cur); background: var(--cur-bg); } .scard.s-no_cursada { border-left-color: #9aa3b5; background: var(--pen-bg); } .scard.s-libre { border-left-color: var(--lib); background: var(--lib-bg); }
+.scard.enabled { background: var(--hab-bg); border-left-color: var(--hab); }
 .scard.locked { background-image: repeating-linear-gradient(135deg, transparent, transparent 10px, rgba(120,130,150,.14) 10px, rgba(120,130,150,.14) 20px); }
 .scard .code { background: color-mix(in srgb, var(--surface) 70%, transparent); }
 .scard .nm { font-weight: 650; line-height: 1.25; } .scard .meta { display: flex; flex-wrap: wrap; gap: .25rem .6rem; color: var(--muted); font-size: .75rem; margin: .3rem 0; }
