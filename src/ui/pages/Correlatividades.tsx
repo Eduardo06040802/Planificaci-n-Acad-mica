@@ -105,7 +105,7 @@ export function CorrelatividadesPage() {
       </div>
       <div className="legend mb">
         <span>Relleno = estado: <b style={{ color: 'var(--apr)' }}>aprobada</b> · <b style={{ color: 'var(--reg)' }}>regular</b> · <b style={{ color: 'var(--cur)' }}>cursando</b> · pendiente · <b style={{ color: 'var(--lib)' }}>libre</b></span>
-        <span>Borde turquesa = habilitada · borde punteado gris = bloqueada</span>
+        <span>Borde rosa = habilitada · borde punteado gris = bloqueada</span>
         <span>── requiere aprobada · - - requiere regular · ⚠ cuello de botella</span>
       </div>
       <div className="graph-wrap" data-testid="graph">
@@ -159,7 +159,7 @@ export function CorrelatividadesPage() {
               <div><b style={{ color: 'var(--lib)' }}>Cadenas pendientes:</b> {[...anc].filter((i) => a.ctx.st[i] !== 'aprobada').length} correlativas anteriores sin aprobar (líneas rojas).</div>
               <div className="row"><button className="btn sm" onClick={() => openSubject(selS.id)}>Ver detalle y cambiar estado</button></div>
             </div>
-          ) : <p className="muted small">Se resaltan: correlativas anteriores (azul), dependientes directos (turquesa), indirectos (ámbar) y las cadenas pendientes (rojo).</p>}
+          ) : <p className="muted small">Se resaltan: correlativas anteriores (azul), dependientes directos (rosa), indirectos (ámbar) y las cadenas pendientes (rojo).</p>}
         </div>
         <div className="card">
           <h2>Cuellos de botella</h2>
